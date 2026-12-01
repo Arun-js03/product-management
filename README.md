@@ -1,0 +1,99 @@
+# Stockly — Product Management Dashboard
+
+A modern, responsive SaaS Product Management Dashboard built with **React.js**, **Vite**, **Tailwind CSS v4**, and **Lucide React**. Designed for clean inventory and catalog management with full client-side CRUD operations, real-time search/filtering/sorting, dynamic summary metrics, and LocalStorage persistence.
+
+## Project Overview
+
+**Stockly** enables administrators to manage a product catalog through an intuitive enterprise interface. Every change—adding, editing, or deleting products—updates summary metrics immediately and persists across browser refreshes via `localStorage`.
+
+## Technologies Used
+
+- **React.js (v19)** — Functional components and Hooks (`useState`, `useEffect`, `useMemo`, `useRef`)
+- **Vite** — Fast development server and production bundler
+- **JavaScript (ES6+)** — Clean, readable application logic without TypeScript
+- **Tailwind CSS v4** — Utility-first styling with `@tailwindcss/vite`
+- **Lucide React** — Consistent vector iconography
+- **Browser LocalStorage** — Client-side data persistence
+
+## Installation Instructions
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd product-management
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+## Development Server & Production Build
+
+Start the local development server:
+
+```bash
+npm run dev
+```
+
+Run ESLint checks:
+
+```bash
+npm run lint
+```
+
+Create a production build (ready for Vercel deployment):
+
+```bash
+npm run build
+```
+
+Preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Project Structure
+
+```text
+product-management/
+├── index.html
+├── package.json
+├── vite.config.js
+└── src/
+    ├── components/
+    │   ├── DeleteConfirmModal.jsx  # Confirmation dialog before deleting a product
+    │   ├── EmptyState.jsx          # Empty catalog & no-search-results states
+    │   ├── Header.jsx              # Top bar with breadcrumbs, quick search, stock alerts & Add CTA
+    │   ├── ProductForm.jsx         # Reusable Add/Edit modal form with validation
+    │   ├── ProductTable.jsx        # Desktop table + responsive mobile cards
+    │   ├── SearchFilter.jsx        # Live search, category filter & price sorting controls
+    │   ├── Sidebar.jsx             # Collapsible desktop sidebar & mobile navigation drawer
+    │   └── SummaryCards.jsx        # Dynamic Total, Active, and Out of Stock KPI cards
+    ├── data/
+    │   └── initialProducts.js      # Initial catalog seed data, categories & statuses
+    ├── hooks/
+    │   └── useProducts.js          # Custom hook managing CRUD state & LocalStorage sync
+    ├── App.jsx                     # Main dashboard layout & state orchestration
+    ├── index.css                   # Tailwind CSS v4 entry & base typography
+    └── main.jsx                    # React application entry point
+```
+
+## Main Functionality
+
+- **Dynamic Summary Cards**: Automatically computes **Total Products**, **Active Products**, and **Out of Stock** (quantity equal to `0`) counts whenever products change.
+- **Product Listing**: Displays product name, category badge, formatted price, stock quantity (highlighting out-of-stock items), status badge (`Active` / `Inactive`), and row actions on desktop, switching to stacked cards on mobile screens.
+- **Reusable Add / Edit Form**: Single `ProductForm` component handling both creation and editing with field-level validation (non-empty name, non-negative price, non-negative integer stock, valid category and status).
+- **Delete Confirmation**: Modal dialog displaying the target product name to prevent accidental deletions.
+- **Search, Filter & Sort**: Case-insensitive search by product name, category filtering (`All Categories`, `Electronics`, `Furniture`, `Accessories`, `Other`), and price sorting (`Default`, `Price: Low to High`, `Price: High to Low`) working seamlessly together.
+- **LocalStorage Persistence**: Loads saved products from `localStorage` on startup, falling back to `initialProducts` only when no saved key exists, and saves updates automatically.
+- **Responsive Navigation & Feedback**: Collapsible desktop sidebar, mobile slide-over drawer, keyboard shortcut (`Ctrl+K` / `Cmd+K`) for search focus, stock alert notifications for zero-stock items, and action toast feedback.
+
+## Vercel Deployment
+
+The project is configured for zero-config deployment on Vercel:
+
+- **Framework Preset**: Vite
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
