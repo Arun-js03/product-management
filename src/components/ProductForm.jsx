@@ -23,7 +23,11 @@ function validateForm(values) {
 
   const rawPrice = String(values.price).trim();
   const parsedPrice = Number(rawPrice);
-  if (rawPrice === "" || Number.isNaN(parsedPrice) || !Number.isFinite(parsedPrice)) {
+  if (
+    rawPrice === "" ||
+    Number.isNaN(parsedPrice) ||
+    !Number.isFinite(parsedPrice)
+  ) {
     errors.price = "Please enter a valid price.";
   } else if (parsedPrice < 0) {
     errors.price = "Price must be greater than or equal to 0.";
@@ -31,7 +35,11 @@ function validateForm(values) {
 
   const rawStock = String(values.stock).trim();
   const parsedStock = Number(rawStock);
-  if (rawStock === "" || Number.isNaN(parsedStock) || !Number.isFinite(parsedStock)) {
+  if (
+    rawStock === "" ||
+    Number.isNaN(parsedStock) ||
+    !Number.isFinite(parsedStock)
+  ) {
     errors.stock = "Please enter a valid stock quantity.";
   } else if (!Number.isInteger(parsedStock) || parsedStock < 0) {
     errors.stock = "Stock quantity must be a non-negative whole number.";
@@ -66,7 +74,7 @@ export default function ProductForm({
 }) {
   const isEditMode = Boolean(editingProduct);
   const [formData, setFormData] = useState(() =>
-    getInitialFormState(editingProduct)
+    getInitialFormState(editingProduct),
   );
   const [errors, setErrors] = useState({});
   const nameInputRef = useRef(null);
@@ -127,7 +135,6 @@ export default function ProductForm({
         className="w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div className="flex items-center justify-between border-b border-[#E2E8F0] px-6 py-4">
           <div>
             <h2
@@ -152,9 +159,11 @@ export default function ProductForm({
           </button>
         </div>
 
-        {/* Form Body */}
-        <form onSubmit={handleSubmit} noValidate className="space-y-4 px-6 py-5">
-          {/* Product Name */}
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className="space-y-4 px-6 py-5"
+        >
           <div>
             <label
               htmlFor="product-name"
@@ -215,7 +224,6 @@ export default function ProductForm({
             )}
           </div>
 
-          {/* Price & Stock Quantity */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label
@@ -276,7 +284,6 @@ export default function ProductForm({
             </div>
           </div>
 
-          {/* Status */}
           <div>
             <label
               htmlFor="product-status"
@@ -308,7 +315,6 @@ export default function ProductForm({
             )}
           </div>
 
-          {/* Footer Actions */}
           <div className="flex items-center justify-end gap-2.5 border-t border-[#E2E8F0] pt-4">
             <button
               type="button"

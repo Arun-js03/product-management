@@ -18,6 +18,19 @@ function loadInitialProducts() {
   return initialProducts;
 }
 
+function createUniqueId(usedIds) {
+  let candidate =
+    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `prod-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+
+  while (usedIds.has(candidate)) {
+    candidate = `${candidate}-${Math.random().toString(36).slice(2, 6)}`;
+  }
+
+  usedIds.add(candidate);
+  return candidate;
+}
 
 export function useProducts() {
   const [products, setProducts] = useState(loadInitialProducts);
@@ -32,15 +45,20 @@ export function useProducts() {
 
   const summary = useMemo(() => {
     const total = products.length;
-    const active = products.filter((product) => product.status === "Active").length;
-    const outOfStock = products.filter((product) => Number(product.stock) === 0).length;
+    const active = products.filter(
+      (product) => product.status === "Active",
+    ).length;
+    const outOfStock = products.filter(
+      (product) => Number(product.stock) === 0,
+    ).length;
 
     return { total, active, outOfStock };
   }, [products]);
 
   const addProduct = (productData) => {
+    const usedIds = new Set(products.map((product) => product.id));
     const newProduct = {
-      id: Date.now(),
+      id: createUniqueId(usedIds),
       name: productData.name.trim(),
       category: productData.category,
       price: Number(productData.price) + 0,
@@ -64,13 +82,59 @@ export function useProducts() {
               stock: Number(updatedData.stock) + 0,
               status: updatedData.status,
             }
-          : product
-      )
+          : product,
+      ),
     );
   };
 
   const deleteProduct = (id) => {
     setProducts((prev) => prev.filter((product) => product.id !== id));
+  };
+
+  const bulkDeleteProducts = (ids) => {
+    const idSet = new Set(ids);
+    setProducts((prev) => prev.filter((product) => !idSet.has(product.id)));
+  };
+
+  const duplicateProducts = (ids) => {
+    const idSet = new Set(ids);
+    const matchedCount = products.filter((product) =>
+      idSet.has(product.id),
+    ).length;
+
+    if (matchedCount === 0) return 0;
+
+    setProducts((prev) => {
+      const usedIds = new Set(prev.map((product) => product.id));
+      const duplicatedItems = [];
+
+      for (const product of prev) {
+        if (idSet.has(product.id)) {
+          duplicatedItems.push({
+            id: createUniqueId(usedIds),
+            name: product.name,
+            category: product.category,
+            price: product.price,
+            stock: product.stock,
+            status: product.status,
+          });
+        }
+      }
+
+      if (duplicatedItems.length === 0) return prev;
+      return [...duplicatedItems, ...prev];
+    });
+
+    return matchedCount;
+  };
+
+  const bulkUpdateStatus = (ids, status) => {
+    const idSet = new Set(ids);
+    setProducts((prev) =>
+      prev.map((product) =>
+        idSet.has(product.id) ? { ...product, status } : product,
+      ),
+    );
   };
 
   return {
@@ -79,5 +143,8 @@ export function useProducts() {
     addProduct,
     updateProduct,
     deleteProduct,
+    bulkDeleteProducts,
+    duplicateProducts,
+    bulkUpdateStatus,
   };
 }

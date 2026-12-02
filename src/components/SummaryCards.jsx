@@ -50,7 +50,10 @@ export default function SummaryCards({ summary }) {
             <div
               className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${card.iconBg}`}
             >
-              <Icon className={`h-5 w-5 ${card.iconColor}`} aria-hidden="true" />
+              <Icon
+                className={`h-5 w-5 ${card.iconColor}`}
+                aria-hidden="true"
+              />
             </div>
           </div>
         );

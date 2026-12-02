@@ -1,9 +1,17 @@
 import { useEffect } from "react";
 import { AlertTriangle, X } from "lucide-react";
 
-export default function DeleteConfirmModal({ product, onCancel, onConfirm }) {
+export default function DeleteConfirmModal({
+  product,
+  bulkProducts = [],
+  onCancel,
+  onConfirm,
+}) {
+  const isBulk = !product && bulkProducts.length > 0;
+  const isOpen = Boolean(product) || isBulk;
+
   useEffect(() => {
-    if (!product) return;
+    if (!isOpen) return;
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -13,9 +21,12 @@ export default function DeleteConfirmModal({ product, onCancel, onConfirm }) {
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [product, onCancel]);
+  }, [isOpen, onCancel]);
 
-  if (!product) return null;
+  if (!isOpen) return null;
+
+  const previewNames = bulkProducts.slice(0, 3).map((item) => item.name);
+  const remainingCount = bulkProducts.length - previewNames.length;
 
   return (
     <div
@@ -39,15 +50,36 @@ export default function DeleteConfirmModal({ product, onCancel, onConfirm }) {
                 id="delete-modal-title"
                 className="text-base font-semibold text-[#0F172A]"
               >
-                Delete Product
+                {isBulk ? "Delete Selected Products" : "Delete Product"}
               </h2>
-              <p className="mt-1.5 text-sm text-[#64748B]">
-                Are you sure you want to delete{" "}
-                <span className="font-semibold text-[#0F172A]">
-                  &ldquo;{product.name}&rdquo;
-                </span>
-                ? This action cannot be undone.
-              </p>
+
+              {isBulk ? (
+                <div className="mt-1.5 space-y-1.5 text-sm text-[#64748B]">
+                  <p>
+                    Are you sure you want to delete{" "}
+                    <span className="font-semibold text-[#0F172A]">
+                      {bulkProducts.length}{" "}
+                      {bulkProducts.length === 1 ? "product" : "products"}
+                    </span>
+                    ? This action cannot be undone.
+                  </p>
+                  <p className="text-xs text-[#64748B]">
+                    Selected:{" "}
+                    <span className="font-medium text-[#0F172A]">
+                      {previewNames.join(", ")}
+                      {remainingCount > 0 ? `, and ${remainingCount} more` : ""}
+                    </span>
+                  </p>
+                </div>
+              ) : (
+                <p className="mt-1.5 text-sm text-[#64748B]">
+                  Are you sure you want to delete{" "}
+                  <span className="font-semibold text-[#0F172A]">
+                    &ldquo;{product.name}&rdquo;
+                  </span>
+                  ? This action cannot be undone.
+                </p>
+              )}
             </div>
           </div>
 
@@ -71,10 +103,10 @@ export default function DeleteConfirmModal({ product, onCancel, onConfirm }) {
           </button>
           <button
             type="button"
-            onClick={() => onConfirm(product.id)}
+            onClick={() => onConfirm(isBulk ? undefined : product.id)}
             className="rounded-lg bg-[#DC2626] px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] focus-visible:ring-offset-2"
           >
-            Delete
+            {isBulk ? `Delete (${bulkProducts.length})` : "Delete"}
           </button>
         </div>
       </div>

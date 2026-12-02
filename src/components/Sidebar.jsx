@@ -10,9 +10,19 @@ import {
 } from "lucide-react";
 
 const NAV_ITEMS = [
-  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, presentational: false },
+  {
+    id: "dashboard",
+    label: "Dashboard",
+    icon: LayoutDashboard,
+    presentational: false,
+  },
   { id: "products", label: "Products", icon: Package, presentational: false },
-  { id: "inventory", label: "Inventory", icon: Warehouse, presentational: true },
+  {
+    id: "inventory",
+    label: "Inventory",
+    icon: Warehouse,
+    presentational: true,
+  },
   { id: "settings", label: "Settings", icon: Settings, presentational: true },
 ];
 
@@ -121,7 +131,9 @@ export default function Sidebar({
         {!isCollapsed && (
           <div className="border-t border-[#E2E8F0] p-4">
             <div className="rounded-lg bg-[#F8FAFC] p-3 border border-[#E2E8F0]">
-              <p className="text-xs font-medium text-[#0F172A]">Stockly Admin</p>
+              <p className="text-xs font-medium text-[#0F172A]">
+                Stockly Admin
+              </p>
               <p className="mt-0.5 text-xs text-[#64748B]">
                 Inventory &amp; Catalog v1.0
               </p>

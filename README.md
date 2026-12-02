@@ -18,6 +18,7 @@ A modern, responsive SaaS Product Management Dashboard built with **React.js**, 
 ## Installation Instructions
 
 1. Clone the repository:
+
    ```bash
    git clone <repository-url>
    cd product-management
@@ -63,12 +64,14 @@ product-management/
 ├── vite.config.js
 └── src/
     ├── components/
-    │   ├── DeleteConfirmModal.jsx  # Confirmation dialog before deleting a product
+    │   ├── BulkActionsBar.jsx      # Multi-select toolbar (duplicate, status update, bulk delete)
+    │   ├── DeleteConfirmModal.jsx  # Single & bulk delete confirmation dialog
     │   ├── EmptyState.jsx          # Empty catalog & no-search-results states
     │   ├── Header.jsx              # Top bar with breadcrumbs, quick search, stock alerts & Add CTA
+    │   ├── Pagination.jsx          # Page size selector (5/10), page info & Prev/Next controls
     │   ├── ProductForm.jsx         # Reusable Add/Edit modal form with validation
-    │   ├── ProductTable.jsx        # Desktop table + responsive mobile cards
-    │   ├── SearchFilter.jsx        # Live search, category filter & price sorting controls
+    │   ├── ProductTable.jsx        # Desktop table + responsive mobile cards with checkboxes
+    │   ├── SearchFilter.jsx        # Search, category, min/max price & price sorting controls
     │   ├── Sidebar.jsx             # Collapsible desktop sidebar & mobile navigation drawer
     │   └── SummaryCards.jsx        # Dynamic Total, Active, and Out of Stock KPI cards
     ├── data/
@@ -85,8 +88,10 @@ product-management/
 - **Dynamic Summary Cards**: Automatically computes **Total Products**, **Active Products**, and **Out of Stock** (quantity equal to `0`) counts whenever products change.
 - **Product Listing**: Displays product name, category badge, formatted price, stock quantity (highlighting out-of-stock items), status badge (`Active` / `Inactive`), and row actions on desktop, switching to stacked cards on mobile screens.
 - **Reusable Add / Edit Form**: Single `ProductForm` component handling both creation and editing with field-level validation (non-empty name, non-negative price, non-negative integer stock, valid category and status).
-- **Delete Confirmation**: Modal dialog displaying the target product name to prevent accidental deletions.
-- **Search, Filter & Sort**: Case-insensitive search by product name, category filtering (`All Categories`, `Electronics`, `Furniture`, `Accessories`, `Other`), and price sorting (`Default`, `Price: Low to High`, `Price: High to Low`) working seamlessly together.
+- **Delete Confirmation**: Modal dialog supporting both single-product deletion and bulk deletion with selected item preview.
+- **Advanced Search, Filter & Sort**: Case-insensitive search by product name, category filtering (`All Categories`, `Electronics`, `Furniture`, `Accessories`, `Other`), minimum and maximum price range inputs, and price sorting (`Default`, `Price: Low to High`, `Price: High to Low`) working together with a `Clear Filters` button.
+- **Multi-Select & Bulk Actions**: Per-row and Select All (per-page) checkboxes with multi-page selection support, **Duplicate** (preserving original details with unique IDs), **Set Active / Set Inactive** bulk status updates, and **Bulk Delete** with confirmation.
+- **Pagination**: Configurable 5 or 10 products per page, Previous/Next controls, current/total page indicator, filtered product count, automatic reset to page 1 on filter changes, and page clamping on deletion.
 - **LocalStorage Persistence**: Loads saved products from `localStorage` on startup, falling back to `initialProducts` only when no saved key exists, and saves updates automatically.
 - **Responsive Navigation & Feedback**: Collapsible desktop sidebar, mobile slide-over drawer, keyboard shortcut (`Ctrl+K` / `Cmd+K`) for search focus, stock alert notifications for zero-stock items, and action toast feedback.
 
